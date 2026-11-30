@@ -1,28 +1,48 @@
 package com.groupa.backend.model;
 
-/**
- * JPA Entity representing a saved player score in the "scores" PostgreSQL table.
- * Reference: BannaFarhanAthallah_OOP backend Score model.
- */
-// TODO: Add @Entity and @Table(name = "scores") annotations
-public class Score {
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import org.hibernate.annotations.CreationTimestamp;
 
-    // =========================================================================
-    // ATTRIBUTES (JPA COLUMNS)
-    // =========================================================================
-    // TODO: Declare - scoreId : UUID
-    //       Annotate with @Id, @GeneratedValue(strategy = GenerationType.UUID), @Column(name = "score_id")
-    // TODO: Declare - playerName : String
-    //       Annotate with @Column(name = "player_name", nullable = false)
-    // TODO: Declare - point : Integer
-    //       Annotate with @Column(name = "points", nullable = false)
-    // TODO: Declare - createdAt : LocalDateTime
-    //       Annotate with @CreationTimestamp and @Column(name = "date_achieved", updatable = false)
+import java.time.LocalDateTime;
+import java.util.UUID;
 
-    // =========================================================================
-    // CONSTRUCTORS & GETTERS / SETTERS
-    // =========================================================================
-    // TODO: Implement no-arg constructor Score() (required by JPA)
-    // TODO: Implement Score(String playerName, Integer point) constructor
-    // TODO: Implement getters and setters for scoreId, playerName, point, and createdAt
+@Entity
+@Table(name = "leaderboard")
+public class LeaderBoard {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    @Column(name = "score_id")
+    private UUID scoreId;
+
+    @Column(name = "player_name", nullable = false)
+    private String playerName;
+
+    @Column(name = "points", nullable = false)
+    private Integer point;
+
+    @CreationTimestamp
+    @Column(name = "date_achieved", updatable = false)
+    private LocalDateTime createdAt;
+
+    public LeaderBoard() {}
+
+    public LeaderBoard(String playerName, Integer point) {
+        this.playerName = playerName;
+        this.point = point;
+    }
+
+    public UUID getScoreId() {return scoreId;}
+    public void setScoreId(UUID scoreId) {this.scoreId = scoreId;}
+    public String getPlayerName() {return playerName;}
+    public void setPlayerName(String playerName) {this.playerName = playerName;}
+    public Integer getPoint() {return point;}
+    public void setPoint(Integer point) {this.point = point;}
+    public LocalDateTime getCreatedAt() {return createdAt;}
+    public void setCreatedAt(LocalDateTime createdAt) {this.createdAt = createdAt;}
 }
