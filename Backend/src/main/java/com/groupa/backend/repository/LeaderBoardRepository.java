@@ -1,16 +1,21 @@
 package com.groupa.backend.repository;
 
-/**
- * Spring Data JPA Repository for querying and persisting Score entities.
- */
-// TODO: Add @Repository annotation and extend JpaRepository<Score, UUID>
-public interface ScoreRepository {
+import com.groupa.backend.model.LeaderBoard;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.stereotype.Repository;
 
-    // =========================================================================
-    // QUERY METHODS
-    // =========================================================================
-    // TODO: Declare findByPointGreaterThan(Integer minValue) : List<Score>
-    // TODO: Declare findAllByOrderByCreatedAtDesc() : List<Score>
-    // TODO: Declare findTopScores(Pageable pageable) : List<Score>
-    //       Annotate with @Query("SELECT s FROM Score s ORDER BY s.point DESC")
+import java.util.List;
+import java.util.UUID;
+
+
+@Repository
+public interface LeaderBoardRepository extends JpaRepository<LeaderBoard, UUID> {
+    List<LeaderBoard> findByPointGreaterThan(Integer minValue);
+
+    List<LeaderBoard> findAllByOrderByCreatedAtDesc();
+
+    @Query("SELECT s FROM LeaderBoard s ORDER BY s.point DESC")
+    List<LeaderBoard> findTopScores(Pageable pageable);
 }
