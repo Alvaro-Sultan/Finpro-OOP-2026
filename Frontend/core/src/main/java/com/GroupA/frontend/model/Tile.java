@@ -6,7 +6,7 @@ package com.GroupA.frontend.model;
  */
 public class Tile {
 
-    // =========================================================================
+   
     // UML ATTRIBUTES
     // =========================================================================
     // TODO: Declare - x : int        (grid column / horizontal position)
